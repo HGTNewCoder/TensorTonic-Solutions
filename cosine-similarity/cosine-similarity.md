@@ -125,21 +125,11 @@ Cosine distance is used when algorithms expect a distance metric rather than a s
 
 ---
 
-## Handling Zero Vectors
+## When a vector has no direction
 
-If either vector is all zeros, the magnitude is 0, and division by zero occurs.
+An empty document can have a count of zero for every word in a vocabulary. Its vector has length zero, so the angle with any other vector is undefined.
 
-$$
-||[0, 0, 0]|| = 0
-$$
-
-**Solutions:**
-
-- Return 0 similarity (or undefined) for zero vectors
-- Add a small epsilon to the denominator
-- Filter out zero vectors before comparison
-
-In practice, zero vectors rarely occur in meaningful data (a document with no words, an embedding of nothing).
+This exercise uses **0.0** for that situation, even if both vectors are zero. Two nonzero perpendicular vectors also give zero, but for a different reason. Their dot product vanishes while their lengths remain positive.
 
 ---
 
